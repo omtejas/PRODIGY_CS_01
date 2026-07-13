@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher | Prodigy InfoTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-void text-neon-green font-mono min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+    
+    <div class="absolute top-0 left-0 w-full h-full bg-grid-pattern opacity-10 pointer-events-none"></div>
+
+    <div class="glass-panel max-w-4xl w-full p-8 rounded-xl z-10 flex flex-col gap-6">
+        <header class="border-b border-neon-cyan pb-4">
+            <h1 class="text-3xl font-bold text-neon-cyan tracking-widest uppercase glow-text">SYS.CAESAR_CIPHER</h1>
+            <p class="text-sm opacity-80">PRODIGY_CS_01 // AUTHORIZED USER: TEJAS ANIL GAVADE</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+            <div class="flex flex-col gap-4">
+                <div>
+                    <label class="block text-neon-cyan text-sm mb-2">> INPUT_PAYLOAD:</label>
+                    <textarea id="inputText" rows="5" class="w-full bg-black/50 border border-neon-cyan/50 rounded p-3 text-neon-green focus:outline-none focus:border-neon-cyan transition-colors resize-none" placeholder="Enter plaintext or ciphertext here..."></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-neon-cyan text-sm mb-2">> SHIFT_VECTOR (KEY):</label>
+                    <input type="number" id="shiftKey" value="3" class="w-full bg-black/50 border border-neon-cyan/50 rounded p-3 text-neon-green focus:outline-none focus:border-neon-cyan transition-colors">
+                </div>
+
+                <div class="flex gap-4 mt-2">
+                    <button id="btnEncrypt" class="cyber-button flex-1 py-3 text-neon-green border border-neon-green rounded uppercase tracking-wider hover:bg-neon-green hover:text-black transition-all">Encrypt</button>
+                    <button id="btnDecrypt" class="cyber-button flex-1 py-3 text-neon-cyan border border-neon-cyan rounded uppercase tracking-wider hover:bg-neon-cyan hover:text-black transition-all">Decrypt</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <label class="block text-neon-cyan text-sm mb-2">> DIAGNOSTIC_OUTPUT:</label>
+                <div class="terminal-window flex-1 bg-black rounded border border-neon-green/40 p-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-neon-green/20 scanline"></div>
+                    <div id="outputText" class="whitespace-pre-wrap break-words">Awaiting sequence...</div>
+                    <span class="animate-pulse">_</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
